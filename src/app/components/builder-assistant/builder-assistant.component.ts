@@ -28,6 +28,7 @@ import { AGENT_SERVICE, AgentService } from '../../core/services/interfaces/agen
 import {AGENT_BUILDER_SERVICE} from '../../core/services/interfaces/agent-builder';
 import { AgentRunRequest } from '../../core/models/AgentRunRequest';
 import { AgentBuilderService } from '../../core/services/agent-builder.service';
+import { RuntimeConfigUtil } from '../../../utils/runtime-config-util';
 import { YamlUtils } from '../../../utils/yaml-utils';
 import {MARKDOWN_COMPONENT, MarkdownComponentInterface} from '../markdown/markdown.component.interface';
 
@@ -53,7 +54,7 @@ export class BuilderAssistantComponent implements OnInit, AfterViewChecked {
   @Output() reloadCanvas = new EventEmitter<void>();
 
   assistantAppName = "__adk_agent_builder_assistant";
-  userId = "user";
+  userId = RuntimeConfigUtil.getRuntimeConfig()?.userId ?? 'user';
   currentSession: string | undefined = "";
 
   userMessage: string = '';

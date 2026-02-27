@@ -19,17 +19,22 @@ const fs = require('fs');
 const path = './src/assets/config/runtime-config.json';
 
 const backendUrl = process.env.npm_config_backend;
+const userId = process.env.npm_config_user_id;
 
 if (!backendUrl) {
     console.error('Missing --backend argument');
-    console.error('Usage: npm run serve --backend=http://127.0.0.1:8000');
+    console.error('Usage: npm run serve --backend=http://127.0.0.1:8000 [--user_id=123]');
     process.exit(1);
 }
 
 const config = {
-    backendUrl
+    backendUrl,
+    userId
 };
 
 fs.writeFileSync(path, JSON.stringify(config, null, 2));
 
 console.log(`Backend URL injected: ${backendUrl}`);
+if (userId) {
+    console.log(`User ID injected: ${userId}`);
+}

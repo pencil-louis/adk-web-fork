@@ -36,6 +36,7 @@ import {NgxJsonViewerModule} from 'ngx-json-viewer';
 import {BehaviorSubject, combineLatest, Observable, of} from 'rxjs';
 import {catchError, distinctUntilChanged, filter, first, map, shareReplay, switchMap, take, tap} from 'rxjs/operators';
 
+import {RuntimeConfigUtil} from '../../../utils/runtime-config-util';
 import {URLUtil} from '../../../utils/url-util';
 import {AgentRunRequest} from '../../core/models/AgentRunRequest';
 import {EvalCase} from '../../core/models/Eval';
@@ -199,7 +200,7 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
   artifacts: any[] = [];
   userInput: string = '';
   userEditEvalCaseMessage: string = '';
-  userId = 'user';
+  userId = RuntimeConfigUtil.getRuntimeConfig()?.userId ?? 'user';
   appName = '';
   sessionId = ``;
   sessionIdOfLoadedMessages = '';
